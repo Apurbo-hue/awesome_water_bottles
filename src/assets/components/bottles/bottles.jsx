@@ -5,8 +5,10 @@ const Bottles = ({bottlesPromise}) => {
 
     const [cart,setCart]=useState([])
 
-    const addToCart = () =>{
-        console.log('added to cart')
+    const addToCart = (bottle) =>{
+        console.log('added to cart',bottle)
+        const newCart = [...cart,bottle]
+        setCart(newCart)
     }
 
 
@@ -16,7 +18,8 @@ const Bottles = ({bottlesPromise}) => {
     console.log(bottles)
     return (
         <div>
-           <h1 className='text-center text-black'>Total bottles: {bottles.length}</h1>
+           <h1 className='text-center'>Total bottles categories: {bottles.length}</h1>
+           <h4 className='text-center text-red-500'>Added to cart: {cart.length}</h4>
            <div className='grid grid-cols-3'>
             {bottles.map((bottle)=><Bottle key={bottle.id} addToCart={addToCart} bottle={bottle}></Bottle>)}
            </div>

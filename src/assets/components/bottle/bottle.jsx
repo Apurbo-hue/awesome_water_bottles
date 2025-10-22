@@ -9,7 +9,7 @@ const Bottle = ({ bottle , addToCart }) => {
             <h2>Seller: {bottle.seller}</h2>
             <h2>Price: ${bottle.price}</h2>
             <h2>Stock: {bottle.stock}</h2>
-            <button onClick={addToCart}>Buy Now</button>
+            <button onClick={()=>{addToCart(bottle)}}>Buy Now</button>
         </div>
     );
 };
