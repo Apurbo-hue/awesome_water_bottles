@@ -4,7 +4,7 @@ import Bottles from './assets/components/bottles/bottles'
 
 function App() {
 
-  const bottlesPromise = fetch('./public/bottles.json')
+  const bottlesPromise = fetch('public/bottles.json')
   .then(res=>res.json())
 
   return (
